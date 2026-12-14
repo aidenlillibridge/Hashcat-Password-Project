@@ -1,0 +1,99 @@
+PS C:\hashcat-8.1.0> .\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt"
+hashcat (v8.1.0) starting
+
+Successfully initialized the NVIDIA main driver CUDA runtime library.
+
+Failed to initialize NVIDIA RTC library.
+
+* Device #1: CUDA SDK Toolkit not installed or incorrectly installed.
+             CUDA SDK Toolkit required for proper device support and utilization.
+             For more information, see: https://hashcat.net/faq/wrongdriver
+             Falling back to OpenCL runtime.
+
+The NVIDIA RTC library that hashcat compiles its kernels with comes with the CUDA Toolkit.
+Install the Windows build of it from https://developer.nvidia.com/cuda-downloads, choosing
+Windows and the version of it you are on. The GPU driver on its own does not carry it.
+
+Running hashcat inside WSL2 reaches CUDA as well, using the Linux build of hashcat and the
+Linux CUDA Toolkit installed inside it. No NVIDIA GPU driver is installed inside WSL2 itself.
+For all details: https://docs.nvidia.com/cuda/wsl-user-guide/index.html
+
+Failed to initialize the AMD main driver HIP runtime library.
+Could not open libamdhip64.so, nor any libamdhip64.so.N beside it, nor Hygon DTK's libgalaxyhip.so. Install the AMD HIP SDK or Hygon DTK, or on a distribution that splits its packages, the runtime package providing the soname.
+
+Failed to initialize AMD HIP RTC library.
+Could not open libhiprtc.so, nor any libhiprtc.so.N beside it. Install the AMD HIP SDK, or on a distribution that splits its packages, the runtime package providing the soname.
+
+An integrated GPU was found alongside a discrete GPU and has been disabled.
+It adds an architecture to compile for and a device to autotune, and returns very little speed for it.
+Use -d 1,2 to enable it as well.
+
+OpenCL API (OpenCL 3.0 CUDA 13.5.49)
+====================================
+- Platform #01: NVIDIA CUDA [NVIDIA Corporation]
+  * Device #01: NVIDIA GeForce RTX 5080, 16192/16275 MB (4068 MB allocatable), 84MCU
+
+OpenCL API (OpenCL 2.1 AMD-APP (3640.0))
+========================================
+- Platform #02: AMD Accelerated Parallel Processing [Advanced Micro Devices, Inc.]
+  * Device #02: AMD Radeon(TM) Graphics, skipped
+
+Minimum password length supported by kernel: 0
+Maximum password length supported by kernel: 256
+
+Dictionary cache hit:
+* Filename..: C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt
+* Passwords.: 14
+* Bytes.....: 129
+
+Hashes: 6 digests; 6 unique digests, 1 unique salts
+Bitmaps: 12 bits, 4096 entries, 0x00000fff mask, 16384 bytes
+Rules: 1
+
+Optimizers applied:
+* Zero-Byte
+* Early-Skip
+* Not-Salted
+* Not-Iterated
+* Single-Salt
+* Raw-Hash
+
+ATTENTION! Pure (unoptimized) backend kernels selected.
+Pure kernels can crack longer passwords, but drastically reduce performance.
+If you want to switch to optimized kernels, append -O to your commandline.
+See the above message to find out about the exact limits.
+
+Watchdog: Temperature abort trigger set to 90c
+
+Cracked hashes are saved to the potfile C:\hashcat-8.1.0/hashcat.potfile
+
+Host memory allocated for this attack: 2624 MB (37775 MB free)
+
+Approaching final keyspace - workload adjusted.
+
+482c811da5d5b4bc6d497ffa98491e38:password123
+f6bca54ae53b1e1d57a20a6cebd7a99e:football1
+
+Session..........: hashcat
+Status...........: Exhausted
+Hash.Mode........: 0 (MD5)
+Hash.Target......: C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 1 Hashes.txt
+Time.Started.....: Mon Dec 14 14:54:39 2026 (0 secs)
+Time.Estimated...: Mon Dec 14 14:54:39 2026 (0 secs)
+Kernel.Feature...: Pure Kernel (password length 0-256 bytes)
+Guess.Base.......: Feed (C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt)
+Guess.Queue......: 1/1 (100.00%)
+Speed.#01........:    45031 H/s (0.01ms) @ Accel:762 Loops:1 Thr:64 Vec:1
+Recovered........: 2/6 (33.33%) Digests, 2 (33.33%) new
+Remaining........: 4 (66.67%) Digests
+Recovered/Time...: CUR:2,2,2 EST:N/A,N/A,N/A (Min,Hour,Day)
+Progress.........: 14/14 (100.00%)
+Rejected.........: 0/14 (0.00%)
+Restore.Point....: 14/14 (100.00%)
+Restore.Sub......: #01:0/0
+Candidate.Engine.: Host Generator + PCIe
+Candidates.#01...: password -> bluesky
+Hardware.Mon.#01.: Temp: 33c Fan:  0% Util:  2% Core:2647MHz Mem:14801MHz Bus:16x5
+
+Started: Mon Dec 14 14:54:37 2026
+Stopped: Mon Dec 14 14:54:39 2026

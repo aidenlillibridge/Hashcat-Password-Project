@@ -1,0 +1,5 @@
+Operating System - Windows 11
+Testing Environment - Local Windows Machine
+Hashcat Version - hashcat-8.1.0
+Python Version - Python 3.14.7
+Hash Type - MD5

@@ -1,0 +1,33 @@
+This experiment is a dictionary attack.
+
+I will be using my generate_hashes.py script to generate a list of hashes to use to experiment on.
+
+This list will be returned in two places, once in the Hashes folder under Experiment 1 Hashes, and also in Experiment 1 Test in this folder.
+
+These two hash lists will be similar with the only difference being that the one in this folder will also show the plain text original input in order
+to be able to easily compare the list with the output to see if my results are correct.
+
+Once I have the list, I will run it through Hashcat to see if I am able to obtain the plaintext password by using a Dictionary Attack.
+
+I have two word lists I will be testing the hashes against, a small list which will contain only two of the four passwords in the hash, and a much
+larger list that contains an alleged gmail password leak.
+
+To generate the hashes:
+python generate_hashes.py 
+
+
+To run hashcat with the small word list:
+.\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt"
+
+-m 0 signifigies a MD5 hash type
+-a 0 signifies a Dictionary Attack
+
+To run hashcat with the larger, alleged gmail passwords list:
+.\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\alleged-gmail-passwords.txt"
+
+In my hash list I intentioanlly included two passwords from each list, that being password123 and football1 from the small list, and two random passwords
+from the larger list, those being as1as2as3 and zzozoskif.
+
+Hashcat was able to find the passwords I put into the dictionary attack, but missed the passwords that were on neither list, those being CrazyThingHere, and Passw0rd
+
+The first test recovered 2/6 hashes, and the second test recovered 4/6 hashes

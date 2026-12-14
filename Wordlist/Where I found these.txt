@@ -1,0 +1,2 @@
+alleged gmail password leak - https://github.com/danielmiessler/SecLists/blob/master/Passwords/Leaked-Databases/alleged-gmail-passwords.txt
+small word list - generated with chatgpt
