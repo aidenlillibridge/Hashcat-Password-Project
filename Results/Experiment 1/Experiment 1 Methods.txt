@@ -28,6 +28,14 @@ To run hashcat with the larger, alleged gmail passwords list:
 In my hash list I intentioanlly included two passwords from each list, that being password123 and football1 from the small list, and two random passwords
 from the larger list, those being as1as2as3 and zzozoskif.
 
+This was my password list that I hashed:
+    "password123",
+    "CrazyThingHere",
+    "Passw0rd",
+    "football1",
+    "as1as2as3",
+    "zzozoskif"
+
 Hashcat was able to find the passwords I put into the dictionary attack, but missed the passwords that were on neither list, those being CrazyThingHere, and Passw0rd
 
 The first test recovered 2/6 hashes, and the second test recovered 4/6 hashes

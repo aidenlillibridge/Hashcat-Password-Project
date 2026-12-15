@@ -14,7 +14,11 @@ passwords = [
     "Passw0rd",
     "football1",
     "as1as2as3",
-    "zzozoskif"
+    "zzozoskif",
+    "password1",
+    "blueska",
+    "aumner",
+    "CAT"
 ]
 
 with open("../Hashes/"+hash_name+".txt","w") as hash_file:

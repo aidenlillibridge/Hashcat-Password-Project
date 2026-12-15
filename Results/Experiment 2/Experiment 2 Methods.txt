@@ -1,0 +1,57 @@
+This experiment is a Rule-based dictionary attack.
+
+I will be using the same methods as Experiment 1 to generate hashes, and the same list. If I modify either to better fit the experiment narrative
+I will list that when I do so.
+
+I will be using the best66 rule provided by hashcat. this rule list defines a set of rules that mutate the list of word list in order to find similar
+passwords that are modified versions of them (example: password vs passw0rd or password1)
+
+
+
+To run hashcat with these rules:
+small word list
+.\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 2 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt" -r .\rules\best66.rule
+
+2/6 found
+
+alleged gmail passwords
+.\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 2 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\alleged-gmail-passwords.txt" -r .\rules\best66.rule
+
+5/6 found
+
+This was my password list that I hashed:
+    "password123",
+    "CrazyThingHere",
+    "Passw0rd",
+    "football1",
+    "as1as2as3",
+    "zzozoskif"
+
+With this test I expected for Passw0rd to be found as a mutation of password from the small word list, but it wasn't found. though it did end up 
+being found in the larger list likely because of a closer spelling. 
+
+I decided to do a second test where I added additonal passwords to the hashes list that were simple mutations of words on the small word list to see
+what would be found.
+
+second test
+.\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 2.1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt" -r .\rules\best66.rul
+
+for this test I used the list:
+    "password123",
+    "CrazyThingHere",
+    "Passw0rd",
+    "football1",
+    "as1as2as3",
+    "zzozoskif",
+    "password1",
+    "blueska",
+    "aumner",
+    "CAT"
+
+of the additonal words added, password1, CAT, and blueska were found but aumner passed though.
+
+For my third test I tried using stacked rule functions. On my first try I tried to use 5 stacked functions. This was VERY BAD, and caused my computer
+to freeze. on my next attempt I only used 3. with on rule function hashcat tests 900 combinations, but with 3 hashcat tests over 4 million.
+
+Third Test:
+.\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 2.1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt" -r ".\rules\best66.rule" -r ".\rules\best66.rule" -r ".\rules\best66.rule"
