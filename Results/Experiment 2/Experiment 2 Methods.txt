@@ -55,3 +55,6 @@ to freeze. on my next attempt I only used 3. with on rule function hashcat tests
 
 Third Test:
 .\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 2.1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt" -r ".\rules\best66.rule" -r ".\rules\best66.rule" -r ".\rules\best66.rule"
+
+This test was able to find Passw0rd unlike the previous tests, but it was much more computationally demanding. I would assume that with more rules
+more passwords could potentially be cracked, but it would be exponentially more demanding doing so with this method.

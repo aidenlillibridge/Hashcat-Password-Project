@@ -1,0 +1,47 @@
+This Experiment is a Mask Attack
+
+A mask attack differs from the other tests in that rather than starting with a password list, it instead uses a password 
+structure in order to narrow down the password possibilities.
+
+For example, instead of searching for the word "password" because it was in a list of potential passwords, if you knew the password layout was
+an uppercase, two lowercases, a number, than a special character. It greatly lowers the amount of potential passwords you would need to guess.
+
+a bit of math:
+
+If a password allows both uppercase and lowercase, digits, and symbols, there are 94 different characters that could be used for each character
+in the password. A password just 5 characters long quickly balloons out to a number of combinations over 7 billion long (94^5). However, if you knew
+the password structure as shown above, it would instead be 26*26*26*10*32 or only 5.6 million, or 1304 times less passwords that need to be searched.
+
+The less you know about the password's structure, the more difficult it becomes to search for using this method.
+
+Since I already know the actual password list, it's easy to make a mask to try to search for one.
+
+The current password list is:
+    "password123",
+    "CrazyThingHere",
+    "Passw0rd",
+    "football1",
+    "as1as2as3",
+    "zzozoskif",
+    "password1",
+    "blueska",
+    "aumner",
+    "CAT"
+
+With this list, both football1 and password1 have similar structures, so I will be searching for them in this test.
+
+for this attack we will be using -a 3 instead of 0 as 3 denotes a brute-force/mask attack
+
+For the mask, ?u means uppercase, ?l means lowercase, ?d means number (digit), and ?s means special characters (like ? ! or *), ?a means all characters.
+
+To run hashcat to be able to search for a password with 8 lowercase letters followed by a number:
+.\hashcat.exe -m 0 -a 3 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 3 Hashes.txt" '?l?l?l?l?l?l?l?l?d'
+
+As expected, this search found both football1 and password1, but it ended up taking over a minute to search every possibility, while the previous
+dictionary searches were signifcantly quicker.
+
+This makes sense, because instead of searching a list of a couple hundered, to maybe a few million, this search for a 9 letter password was over
+2 trillion password attempts. And it only found passwords with the specified layout skipping over even short passwords like CAT.
+
+While 2 trillion attempts seems absurd, a brute force attack without this mask (searching for all characters) would need 274387 times as many
+attempts, quickly turning a 1 minute search into a 190 days.
