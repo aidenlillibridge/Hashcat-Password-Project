@@ -19,7 +19,7 @@ python generate_hashes.py
 To run hashcat with the small word list:
 .\hashcat.exe -m 0 -a 0 "C:\Users\aiden\Desktop\HashcatProject\Hashes\Experiment 1 Hashes.txt" "C:\Users\aiden\Desktop\HashcatProject\Wordlist\small-word-list.txt"
 
--m 0 signifigies a MD5 hash type
+-m 0 signifies a MD5 hash type
 -a 0 signifies a Dictionary Attack
 
 To run hashcat with the larger, alleged gmail passwords list:
